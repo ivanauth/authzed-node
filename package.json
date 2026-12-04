@@ -62,7 +62,7 @@
     "format": "pnpm oxfmt",
     "format:check": "pnpm oxfmt --check",
     "build": "pnpm tsc",
-    "postbuild": "rollup dist/src/index.js --file dist/src/index.cjs --format cjs && cp dist/src/index.d.ts dist/src/index.d.cts && rollup dist/src/v1.js --file dist/src/v1.cjs --format cjs && cp dist/src/v1.d.ts dist/src/v1.d.cts",
+    "postbuild": "rollup dist/src/index.js dist/src/v1.js --dir dist/src --format cjs --exports named --entryFileNames '[name].cjs' --chunkFileNames '[name].chunk.cjs' && cp dist/src/index.d.ts dist/src/index.d.cts && cp dist/src/v1.d.ts dist/src/v1.d.cts",
     "prepublishOnly": "pnpm build",
     "build-js-client": "pnpm tsc --declaration false --outDir js-dist"
   },
