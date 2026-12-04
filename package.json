@@ -37,7 +37,7 @@
     ".": {
       "types": {
         "import": "./dist/src/index.d.ts",
-        "require": "./dist/src/index.d.cts",
+        "require": "./dist/cjs/src/index.d.ts",
         "default": "./dist/src/index.d.ts"
       },
       "require": "./dist/src/index.cjs",
@@ -46,7 +46,7 @@
     "./v1": {
       "types": {
         "import": "./dist/src/v1.d.ts",
-        "require": "./dist/src/v1.d.cts",
+        "require": "./dist/cjs/src/v1.d.ts",
         "default": "./dist/src/v1.d.ts"
       },
       "require": "./dist/src/v1.cjs",
@@ -62,7 +62,8 @@
     "format": "pnpm oxfmt",
     "format:check": "pnpm oxfmt --check",
     "build": "pnpm tsc",
-    "postbuild": "rollup dist/src/index.js dist/src/v1.js --dir dist/src --format cjs --exports named --entryFileNames '[name].cjs' --chunkFileNames '[name].chunk.cjs' && cp dist/src/index.d.ts dist/src/index.d.cts && cp dist/src/v1.d.ts dist/src/v1.d.cts",
+    "postbuild": "rollup dist/src/index.js dist/src/v1.js --dir dist/src --format cjs --exports named --entryFileNames '[name].cjs' --chunkFileNames '[name].chunk.cjs' && pnpm build:cjs-types",
+    "build:cjs-types": "tsc --emitDeclarationOnly --outDir dist/cjs && echo '{\"type\": \"commonjs\"}' > dist/cjs/package.json",
     "prepublishOnly": "pnpm build",
     "build-js-client": "pnpm tsc --declaration false --outDir js-dist"
   },
